@@ -160,7 +160,7 @@
   }
 
   function buildSketchfabEmbedUrl(uid) {
-    return `https://sketchfab.com/models/${uid}/embed?autostart=1&autospin=0.2&ui_theme=dark&ui_hint=2`;
+    return `https://sketchfab.com/models/${uid}/embed?autostart=1&autospin=0.2&ui_theme=default&ui_hint=2`;
   }
 
   function openModal(index, isOracle = false) {
@@ -201,7 +201,7 @@
       </div>
 
       <div class="card-keywords" style="margin-bottom: 18px;">
-        ${c.keywords.map((k) => `<span class="keyword-chip" style="border-color:rgba(223,192,132,0.28); color:#f3e5c8;">✦ ${k}</span>`).join("")}
+        ${c.keywords.map((k) => `<span class="keyword-chip" style="border-color:rgba(164,136,94,0.32); background:#faf4e8; color:#5a4122;">✦ ${k}</span>`).join("")}
       </div>
 
       <div class="info-block">

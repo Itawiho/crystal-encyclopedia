@@ -1,24 +1,25 @@
 /* ==========================================================================
-   靈境礦典 · Astral Mineral Codex — Luxury Mystical Dark Theme
+   靈境礦典 · Astral Mineral Codex — Serene Ivory & Champagne Light Theme
    ========================================================================== */
 
 :root {
-  --bg-deep: #090711;
-  --bg-surface: #120e1f;
-  --bg-card: rgba(22, 18, 38, 0.72);
-  --bg-card-hover: rgba(31, 25, 52, 0.88);
-  --border-subtle: rgba(216, 184, 120, 0.16);
-  --border-glow: rgba(216, 184, 120, 0.42);
-  --gold: #dfc084;
-  --gold-soft: rgba(223, 192, 132, 0.14);
-  --text-primary: #f5f1fa;
-  --text-secondary: #b9b0cb;
-  --text-muted: #7f7596;
-  --accent: #a86bff;
+  --bg-deep: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #ffffff;
+  --border-subtle: rgba(164, 136, 94, 0.22);
+  --border-glow: rgba(164, 136, 94, 0.52);
+  --gold: #9a7538;
+  --gold-bright: #c29a53;
+  --gold-soft: rgba(176, 138, 72, 0.12);
+  --text-primary: #261f33;
+  --text-secondary: #5a516c;
+  --text-muted: #8a809c;
+  --accent: #7e57c2;
   --radius-lg: 22px;
   --radius-md: 14px;
   --radius-sm: 9px;
-  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 34px rgba(62, 46, 88, 0.08);
   --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -42,17 +43,17 @@ body {
   position: relative;
 }
 
-/* Celestial ambient background */
+/* Ethereal watercolor-like crystal mist background */
 .cosmic-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(120, 70, 210, 0.18), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(56, 160, 210, 0.13), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 50% 90%, rgba(210, 140, 180, 0.10), transparent 65%),
-    linear-gradient(180deg, #090711 0%, #0e0a1a 55%, #090711 100%);
+    radial-gradient(ellipse 68% 48% at 14% 8%, rgba(196, 168, 245, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 14%, rgba(166, 224, 242, 0.22), transparent 60%),
+    radial-gradient(ellipse 58% 48% at 52% 92%, rgba(246, 198, 214, 0.22), transparent 65%),
+    linear-gradient(180deg, #fcfaf6 0%, #f7f2ec 55%, #faf6f1 100%);
 }
 
 .cosmic-bg::after {
@@ -60,14 +61,12 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.45), transparent),
-    radial-gradient(1px 1px at 28% 68%, rgba(223, 192, 132, 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 46% 18%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 67% 42%, rgba(223, 192, 132, 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 82% 76%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 91% 15%, rgba(255, 255, 255, 0.3), transparent),
-    radial-gradient(1px 1px at 36% 88%, rgba(190, 160, 255, 0.4), transparent);
-  opacity: 0.65;
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(164, 132, 82, 0.28), transparent),
+    radial-gradient(1.2px 1.2px at 32% 66%, rgba(154, 117, 56, 0.22), transparent),
+    radial-gradient(1.5px 1.5px at 58% 18%, rgba(145, 114, 200, 0.24), transparent),
+    radial-gradient(1.2px 1.2px at 78% 46%, rgba(154, 117, 56, 0.2), transparent),
+    radial-gradient(1.5px 1.5px at 88% 78%, rgba(145, 114, 200, 0.22), transparent);
+  opacity: 0.7;
 }
 
 .container {
@@ -93,12 +92,14 @@ body {
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(223, 192, 132, 0.07);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--gold);
   font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(154, 117, 56, 0.08);
 }
 
 .hero-title {
@@ -107,7 +108,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.25;
-  background: linear-gradient(135deg, #ffffff 0%, #ead7b0 55%, #c7b4ff 100%);
+  background: linear-gradient(135deg, #2d2240 0%, #7d5b2d 55%, #6a4fa3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -119,7 +120,7 @@ body {
   margin: 0 auto 28px;
   color: var(--text-secondary);
   font-size: 0.98rem;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .hero-actions {
@@ -152,11 +153,12 @@ body {
   padding: 12px 18px 12px 44px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(19, 15, 34, 0.8);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--text-primary);
   font-size: 0.92rem;
   font-family: inherit;
   outline: none;
+  box-shadow: 0 6px 20px rgba(72, 56, 98, 0.05);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
@@ -165,8 +167,8 @@ body {
 }
 
 .search-input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(223, 192, 132, 0.14);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(194, 154, 83, 0.16);
 }
 
 .oracle-btn {
@@ -175,20 +177,21 @@ body {
   gap: 8px;
   padding: 12px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(223, 192, 132, 0.45);
-  background: linear-gradient(135deg, rgba(223, 192, 132, 0.18), rgba(168, 107, 255, 0.18));
-  color: #f9ebd0;
+  border: 1px solid rgba(176, 138, 72, 0.45);
+  background: linear-gradient(135deg, #f8efe0 0%, #f1e6fb 100%);
+  color: #4c3766;
   font-size: 0.9rem;
   font-family: inherit;
   font-weight: 500;
   cursor: pointer;
+  box-shadow: 0 6px 20px rgba(126, 87, 194, 0.12);
   transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
 }
 
 .oracle-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(168, 107, 255, 0.25);
-  background: linear-gradient(135deg, rgba(223, 192, 132, 0.28), rgba(168, 107, 255, 0.28));
+  box-shadow: 0 10px 26px rgba(126, 87, 194, 0.2);
+  background: linear-gradient(135deg, #f5e5cc 0%, #e7d6fa 100%);
 }
 
 /* Chakra Filter Pills */
@@ -206,8 +209,8 @@ body {
   gap: 7px;
   padding: 7px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(20, 16, 35, 0.65);
+  border: 1px solid rgba(154, 117, 56, 0.18);
+  background: rgba(255, 255, 255, 0.8);
   color: var(--text-secondary);
   font-size: 0.84rem;
   font-family: inherit;
@@ -216,22 +219,24 @@ body {
 }
 
 .chakra-pill:hover {
-  border-color: rgba(223, 192, 132, 0.35);
+  border-color: rgba(154, 117, 56, 0.45);
   color: var(--text-primary);
+  background: #ffffff;
 }
 
 .chakra-pill.active {
   border-color: var(--gold);
-  background: rgba(223, 192, 132, 0.16);
-  color: #fff8e8;
-  box-shadow: 0 0 18px rgba(223, 192, 132, 0.15);
+  background: linear-gradient(135deg, #fffaf0, #f5edfc);
+  color: #2d2142;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(154, 117, 56, 0.16);
 }
 
 .chakra-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  box-shadow: 0 0 8px currentColor;
+  box-shadow: 0 0 6px currentColor;
 }
 
 .result-count {
@@ -263,20 +268,21 @@ body {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-card);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
 }
 
 .crystal-card:hover {
   transform: translateY(-6px);
-  border-color: var(--card-accent, var(--border-glow));
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--card-accent, #a86bff) 22%, transparent);
+  border-color: color-mix(in srgb, var(--card-accent, #9a7538) 55%, #b59153);
+  box-shadow: 0 22px 44px rgba(62, 46, 88, 0.14), 0 0 24px color-mix(in srgb, var(--card-accent, #a86bff) 18%, transparent);
 }
 
 .card-media {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #0d0a16;
+  background: #f2ede6;
   overflow: hidden;
 }
 
@@ -296,7 +302,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(16, 12, 29, 0.92) 100%);
+  background: linear-gradient(180deg, transparent 66%, rgba(36, 28, 48, 0.42) 100%);
   pointer-events: none;
 }
 
@@ -310,12 +316,14 @@ body {
   gap: 5px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(12, 10, 22, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(154, 117, 56, 0.28);
   backdrop-filter: blur(8px);
-  color: #f3e8d2;
+  color: #4a3520;
   font-size: 0.73rem;
+  font-weight: 500;
   letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .card-chakra-tags {
@@ -332,10 +340,12 @@ body {
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.72rem;
-  background: rgba(15, 11, 27, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ede6f8;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #2f2640;
   backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .card-body {
@@ -365,12 +375,12 @@ body {
   font-size: 0.78rem;
   color: var(--gold);
   letter-spacing: 0.06em;
-  opacity: 0.88;
+  font-weight: 500;
 }
 
 .card-subtitle {
   font-size: 0.83rem;
-  color: var(--card-accent, var(--gold));
+  color: color-mix(in srgb, var(--card-accent, #7e57c2) 55%, #3c2b56);
   margin-bottom: 10px;
   font-weight: 500;
 }
@@ -378,7 +388,7 @@ body {
 .card-desc {
   font-size: 0.87rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 14px;
   flex: 1;
 }
@@ -393,9 +403,9 @@ body {
   font-size: 0.73rem;
   padding: 3px 9px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #f5f0e8;
+  color: #5c4e6b;
+  border: 1px solid rgba(164, 136, 94, 0.18);
 }
 
 .empty-state {
@@ -413,8 +423,8 @@ body {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(5, 4, 10, 0.82);
-  backdrop-filter: blur(14px);
+  background: rgba(34, 26, 48, 0.48);
+  backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -432,10 +442,10 @@ body {
 .modal-dialog {
   width: min(1180px, 100%);
   height: min(86vh, 780px);
-  background: #120e20;
-  border: 1px solid rgba(223, 192, 132, 0.24);
+  background: #ffffff;
+  border: 1px solid rgba(164, 136, 94, 0.28);
   border-radius: 26px;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 32px 80px rgba(42, 30, 62, 0.24);
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   overflow: hidden;
@@ -450,19 +460,20 @@ body {
 
 .modal-close {
   position: absolute;
-  top: 16px;
+  top: 14px;
   right: 16px;
   z-index: 20;
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(15, 11, 28, 0.82);
+  border: 1px solid rgba(164, 136, 94, 0.26);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--text-primary);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   cursor: pointer;
   display: grid;
   place-items: center;
+  box-shadow: 0 4px 12px rgba(42, 30, 62, 0.08);
   transition: all var(--transition);
 }
 
@@ -475,17 +486,17 @@ body {
 /* Left Stage: 3D & Photo Viewer */
 .viewer-stage {
   position: relative;
-  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--modal-accent, #a86bff) 20%, #141026), #090712 80%);
+  background: #f5f1ea;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(164, 136, 94, 0.18);
   overflow: hidden;
 }
 
 .stage-top-bar {
   padding: 12px 16px;
-  background: rgba(10, 8, 18, 0.94);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fbf8f3;
+  border-bottom: 1px solid rgba(164, 136, 94, 0.16);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -494,12 +505,10 @@ body {
 
 .mode-switch {
   display: inline-flex;
-  background: rgba(10, 8, 19, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #eee8dd;
+  border: 1px solid rgba(164, 136, 94, 0.2);
   border-radius: 999px;
-  padding: 4px;
-  backdrop-filter: blur(10px);
-  pointer-events: auto;
+  padding: 3px;
 }
 
 .mode-btn {
@@ -515,9 +524,10 @@ body {
 }
 
 .mode-btn.active {
-  background: linear-gradient(135deg, rgba(223, 192, 132, 0.28), rgba(168, 107, 255, 0.28));
-  color: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(48, 36, 70, 0.12);
 }
 
 .stage-canvas-wrap {
@@ -525,7 +535,7 @@ body {
   flex: 1;
   width: 100%;
   height: 100%;
-  background: #0b0814;
+  background: #f3eee7;
 }
 
 .sketchfab-wrap {
@@ -554,14 +564,14 @@ body {
   gap: 14px;
   color: var(--text-secondary);
   font-size: 0.85rem;
-  background: radial-gradient(circle at center, rgba(35, 27, 62, 0.7), #0a0814);
+  background: radial-gradient(circle at center, #ffffff, #f2ece3);
 }
 
 .spinner {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2.5px solid rgba(223, 192, 132, 0.18);
+  border: 2.5px solid rgba(154, 117, 56, 0.2);
   border-top-color: var(--gold);
   animation: spin 0.9s linear infinite;
 }
@@ -577,7 +587,7 @@ body {
   display: none;
   align-items: center;
   justify-content: center;
-  background: #0b0814;
+  background: #f5f0e8;
   padding: 20px;
 }
 
@@ -590,13 +600,13 @@ body {
   max-height: 100%;
   border-radius: 14px;
   object-fit: contain;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 18px 46px rgba(42, 30, 62, 0.18);
 }
 
 .stage-credit {
   padding: 9px 16px;
-  background: rgba(10, 8, 18, 0.92);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fbf8f3;
+  border-top: 1px solid rgba(164, 136, 94, 0.16);
   color: var(--text-muted);
   font-size: 0.75rem;
   display: flex;
@@ -608,6 +618,7 @@ body {
 
 .stage-credit a {
   color: var(--gold);
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -621,12 +632,12 @@ body {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(22, 17, 38, 0.96), rgba(15, 11, 27, 0.98));
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
 }
 
 .detail-header {
-  padding: 28px 56px 16px 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 26px 56px 16px 28px;
+  border-bottom: 1px solid rgba(164, 136, 94, 0.15);
 }
 
 .oracle-banner {
@@ -634,10 +645,11 @@ body {
   margin-bottom: 12px;
   padding: 8px 14px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(223, 192, 132, 0.18), rgba(168, 107, 255, 0.16));
-  border: 1px solid rgba(223, 192, 132, 0.38);
-  color: #fae9c8;
+  background: linear-gradient(135deg, #fbf3e4, #f4ebfc);
+  border: 1px solid rgba(176, 138, 72, 0.35);
+  color: #5b4122;
   font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .oracle-banner.show {
@@ -656,17 +668,20 @@ body {
   font-size: 1.9rem;
   font-weight: 600;
   letter-spacing: 0.06em;
+  color: var(--text-primary);
 }
 
 .detail-en {
   font-size: 0.95rem;
   color: var(--gold);
   letter-spacing: 0.08em;
+  font-weight: 500;
 }
 
 .detail-subtitle {
-  color: var(--modal-accent, var(--gold));
+  color: color-mix(in srgb, var(--modal-accent, #7e57c2) 55%, #3c2b56);
   font-size: 0.92rem;
+  font-weight: 500;
   margin-top: 2px;
   margin-bottom: 14px;
 }
@@ -679,8 +694,8 @@ body {
 .tab-btn {
   padding: 8px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(164, 136, 94, 0.22);
+  background: #faf6f0;
   color: var(--text-secondary);
   font-size: 0.85rem;
   font-family: inherit;
@@ -690,8 +705,9 @@ body {
 
 .tab-btn.active {
   border-color: var(--gold);
-  background: rgba(223, 192, 132, 0.15);
-  color: #fff8ea;
+  background: linear-gradient(135deg, #fbf3e4, #f3ebfb);
+  color: #2c2140;
+  font-weight: 500;
 }
 
 .detail-scroll {
@@ -705,7 +721,7 @@ body {
 }
 
 .detail-scroll::-webkit-scrollbar-thumb {
-  background: rgba(223, 192, 132, 0.24);
+  background: rgba(164, 136, 94, 0.3);
   border-radius: 999px;
 }
 
@@ -732,8 +748,8 @@ body {
 }
 
 .meta-box {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #faf6f0;
+  border: 1px solid rgba(164, 136, 94, 0.16);
   border-radius: 12px;
   padding: 10px 12px;
 }
@@ -768,18 +784,18 @@ body {
 .info-block p {
   font-size: 0.91rem;
   color: var(--text-secondary);
-  line-height: 1.75;
+  line-height: 1.78;
 }
 
 .affirmation-card {
   margin: 18px 0;
   padding: 16px 18px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(223, 192, 132, 0.1), rgba(168, 107, 255, 0.08));
-  border-left: 3px solid var(--gold);
+  background: linear-gradient(135deg, #fbf4e7, #f5effc);
+  border-left: 3px solid var(--gold-bright);
   font-family: "Noto Serif TC", Georgia, serif;
   font-size: 0.98rem;
-  color: #f8eed8;
+  color: #352847;
   line-height: 1.65;
 }
 
@@ -787,9 +803,9 @@ body {
   margin-top: 10px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(255, 165, 110, 0.08);
-  border: 1px solid rgba(255, 165, 110, 0.25);
-  color: #ffd3b3;
+  background: #fff5ec;
+  border: 1px solid rgba(217, 132, 68, 0.32);
+  color: #8c4b1e;
   font-size: 0.83rem;
 }
 
@@ -802,8 +818,8 @@ body {
 }
 
 .science-item {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #faf6f0;
+  border: 1px solid rgba(164, 136, 94, 0.16);
   border-radius: 12px;
   padding: 11px 14px;
 }
@@ -823,31 +839,31 @@ body {
   flex: 1;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(164, 136, 94, 0.18);
   overflow: hidden;
 }
 
 .hardness-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold), var(--modal-accent, #a86bff));
+  background: linear-gradient(90deg, var(--gold-bright), color-mix(in srgb, var(--modal-accent, #7e57c2) 70%, #6a4fa3));
 }
 
 /* Modal Footer Navigation */
 .detail-footer {
   padding: 12px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(164, 136, 94, 0.16);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(10, 8, 18, 0.65);
+  background: #fbf8f3;
 }
 
 .nav-crystal-btn {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(164, 136, 94, 0.28);
+  background: #ffffff;
   color: var(--text-secondary);
   font-size: 0.82rem;
   font-family: inherit;
@@ -857,7 +873,8 @@ body {
 
 .nav-crystal-btn:hover {
   border-color: var(--gold);
-  color: #fff;
+  color: var(--text-primary);
+  background: #faf4e8;
 }
 
 .footer-note {
@@ -865,7 +882,7 @@ body {
   padding: 28px 20px 44px;
   color: var(--text-muted);
   font-size: 0.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(164, 136, 94, 0.16);
 }
 
 /* ==========================================================================
@@ -881,7 +898,7 @@ body {
 
   .viewer-stage {
     border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(164, 136, 94, 0.18);
   }
 
   .detail-header {
@@ -903,13 +920,5 @@ body {
   }
   .science-grid {
     grid-template-columns: 1fr;
-  }
-  .stage-controls {
-    gap: 4px;
-    padding: 5px 8px;
-  }
-  .ctrl-btn {
-    padding: 4px 8px;
-    font-size: 0.72rem;
   }
 }
