@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#192842"/>
+      <stop offset="55%" stop-color="#0e1324"/>
+      <stop offset="100%" stop-color="#090711"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="45%" r="44%">
+      <stop offset="0%" stop-color="#c9e9ff" stop-opacity="0.36"/>
+      <stop offset="60%" stop-color="#6aa8e8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6aa8e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cqL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#cde9ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#6c9cc7" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="cqR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8f0ff" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#7caed9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3d618a" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff99dc" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#99f0ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffe799" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="275" r="240" fill="url(#aura)"/>
+
+  <!-- Left crystal point -->
+  <g transform="translate(230,455) rotate(-25)">
+    <polygon points="-32,0 -27,-175 0,-232 27,-175 32,0" fill="url(#cqL)" stroke="#e6f5ff" stroke-opacity="0.65" stroke-width="1.2"/>
+    <polygon points="0,-232 27,-175 32,0 0,0" fill="url(#cqR)"/>
+    <line x1="0" y1="-232" x2="0" y2="0" stroke="#fff" stroke-opacity="0.7" stroke-width="1.3"/>
+  </g>
+
+  <!-- Right crystal point -->
+  <g transform="translate(370,460) rotate(28)">
+    <polygon points="-30,0 -25,-160 0,-212 25,-160 30,0" fill="url(#cqL)" stroke="#d8f0ff" stroke-opacity="0.6" stroke-width="1.2"/>
+    <polygon points="0,-212 25,-160 30,0 0,0" fill="url(#cqR)"/>
+    <line x1="0" y1="-212" x2="0" y2="0" stroke="#fff" stroke-opacity="0.65" stroke-width="1.2"/>
+  </g>
+
+  <!-- Hero central clear quartz point -->
+  <g transform="translate(300,480)">
+    <polygon points="-58,0 -52,-250 0,-365 52,-250 58,0" fill="url(#cqL)"/>
+    <polygon points="0,-365 52,-250 58,0 10,0" fill="url(#cqR)"/>
+    <!-- Inner prismatic rainbow glint -->
+    <polygon points="-24,-210 18,-235 28,-115 -16,-90" fill="url(#rainbow)" opacity="0.55"/>
+    <!-- Top glossy facet -->
+    <polygon points="-52,-250 0,-365 14,-235 -18,-235" fill="#ffffff" opacity="0.62"/>
+    <!-- Sharp ice edges -->
+    <polygon points="-58,0 -52,-250 0,-365 52,-250 58,0" fill="none" stroke="#f0f9ff" stroke-width="1.8" stroke-opacity="0.9"/>
+    <line x1="0" y1="-365" x2="-18" y2="-235" stroke="#fff" stroke-width="1.6" stroke-opacity="0.9"/>
+    <line x1="-18" y1="-235" x2="-22" y2="0" stroke="#e3f3ff" stroke-width="1.2" stroke-opacity="0.65"/>
+    <line x1="14" y1="-235" x2="18" y2="0" stroke="#b9deff" stroke-width="1.1" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Small foreground twin -->
+  <g transform="translate(274,485) rotate(-9)">
+    <polygon points="-24,0 -20,-96 0,-134 20,-96 24,0" fill="url(#cqL)" stroke="#fff" stroke-opacity="0.7" stroke-width="1.1"/>
+    <polygon points="0,-134 20,-96 24,0 0,0" fill="url(#cqR)"/>
+  </g>
+
+  <g transform="translate(300,115)" filter="url(#glow)" fill="#fff">
+    <path d="M0,-18 L3,-3 L18,0 L3,3 L0,18 L-3,3 L-18,0 L-3,-3 Z"/>
+  </g>
+</svg>

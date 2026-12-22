@@ -1,0 +1,915 @@
+/* ==========================================================================
+   靈境礦典 · Astral Mineral Codex — Luxury Mystical Dark Theme
+   ========================================================================== */
+
+:root {
+  --bg-deep: #090711;
+  --bg-surface: #120e1f;
+  --bg-card: rgba(22, 18, 38, 0.72);
+  --bg-card-hover: rgba(31, 25, 52, 0.88);
+  --border-subtle: rgba(216, 184, 120, 0.16);
+  --border-glow: rgba(216, 184, 120, 0.42);
+  --gold: #dfc084;
+  --gold-soft: rgba(223, 192, 132, 0.14);
+  --text-primary: #f5f1fa;
+  --text-secondary: #b9b0cb;
+  --text-muted: #7f7596;
+  --accent: #a86bff;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 9px;
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.45);
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Celestial ambient background */
+.cosmic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(120, 70, 210, 0.18), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(56, 160, 210, 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 90%, rgba(210, 140, 180, 0.10), transparent 65%),
+    linear-gradient(180deg, #090711 0%, #0e0a1a 55%, #090711 100%);
+}
+
+.cosmic-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 28% 68%, rgba(223, 192, 132, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 46% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 67% 42%, rgba(223, 192, 132, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 82% 76%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 91% 15%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 36% 88%, rgba(190, 160, 255, 0.4), transparent);
+  opacity: 0.65;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Header & Hero
+   ========================================================================== */
+
+.hero {
+  padding: 56px 0 36px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(223, 192, 132, 0.07);
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #ffffff 0%, #ead7b0 55%, #c7b4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  max-width: 660px;
+  margin: 0 auto 28px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-box {
+  position: relative;
+  width: min(100%, 400px);
+}
+
+.search-box svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 18px 12px 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(19, 15, 34, 0.8);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(223, 192, 132, 0.14);
+}
+
+.oracle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 192, 132, 0.45);
+  background: linear-gradient(135deg, rgba(223, 192, 132, 0.18), rgba(168, 107, 255, 0.18));
+  color: #f9ebd0;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.oracle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(168, 107, 255, 0.25);
+  background: linear-gradient(135deg, rgba(223, 192, 132, 0.28), rgba(168, 107, 255, 0.28));
+}
+
+/* Chakra Filter Pills */
+.chakra-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.chakra-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 16, 35, 0.65);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chakra-pill:hover {
+  border-color: rgba(223, 192, 132, 0.35);
+  color: var(--text-primary);
+}
+
+.chakra-pill.active {
+  border-color: var(--gold);
+  background: rgba(223, 192, 132, 0.16);
+  color: #fff8e8;
+  box-shadow: 0 0 18px rgba(223, 192, 132, 0.15);
+}
+
+.chakra-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.result-count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   Crystal Gallery Grid
+   ========================================================================== */
+
+.gallery-section {
+  padding: 16px 0 72px;
+}
+
+.crystal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.crystal-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  backdrop-filter: blur(14px);
+}
+
+.crystal-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-accent, var(--border-glow));
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--card-accent, #a86bff) 22%, transparent);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #0d0a16;
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crystal-card:hover .card-media img {
+  transform: scale(1.06);
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(16, 12, 29, 0.92) 100%);
+  pointer-events: none;
+}
+
+.card-3d-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 10, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  color: #f3e8d2;
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+}
+
+.card-chakra-tags {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(15, 11, 27, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ede6f8;
+  backdrop-filter: blur(6px);
+}
+
+.card-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.card-en {
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+
+.card-subtitle {
+  font-size: 0.83rem;
+  color: var(--card-accent, var(--gold));
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.card-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.card-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keyword-chip {
+  font-size: 0.73rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   Specimen Inspector Modal (Split 3D + Codex)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 4, 10, 0.82);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  width: min(1180px, 100%);
+  height: min(86vh, 780px);
+  background: #120e20;
+  border: 1px solid rgba(223, 192, 132, 0.24);
+  border-radius: 26px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  position: relative;
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-overlay.open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 11, 28, 0.82);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.modal-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: rotate(90deg);
+}
+
+/* Left Stage: 3D & Photo Viewer */
+.viewer-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--modal-accent, #a86bff) 20%, #141026), #090712 80%);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.stage-top-bar {
+  padding: 12px 16px;
+  background: rgba(10, 8, 18, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: rgba(10, 8, 19, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.mode-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, rgba(223, 192, 132, 0.28), rgba(168, 107, 255, 0.28));
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.stage-canvas-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #0b0814;
+}
+
+.sketchfab-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sketchfab-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.sketchfab-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  background: radial-gradient(circle at center, rgba(35, 27, 62, 0.7), #0a0814);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(223, 192, 132, 0.18);
+  border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.photo-view {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #0b0814;
+  padding: 20px;
+}
+
+.photo-view.active {
+  display: flex;
+}
+
+.photo-view img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.stage-credit {
+  padding: 9px 16px;
+  background: rgba(10, 8, 18, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-credit a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.stage-credit a:hover {
+  text-decoration: underline;
+}
+
+/* Right Panel: Spiritual & Science Details */
+.detail-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(22, 17, 38, 0.96), rgba(15, 11, 27, 0.98));
+}
+
+.detail-header {
+  padding: 28px 56px 16px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oracle-banner {
+  display: none;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(223, 192, 132, 0.18), rgba(168, 107, 255, 0.16));
+  border: 1px solid rgba(223, 192, 132, 0.38);
+  color: #fae9c8;
+  font-size: 0.82rem;
+}
+
+.oracle-banner.show {
+  display: block;
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-title {
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.detail-en {
+  font-size: 0.95rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.detail-subtitle {
+  color: var(--modal-accent, var(--gold));
+  font-size: 0.92rem;
+  margin-top: 2px;
+  margin-bottom: 14px;
+}
+
+.detail-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  border-color: var(--gold);
+  background: rgba(223, 192, 132, 0.15);
+  color: #fff8ea;
+}
+
+.detail-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 28px 28px;
+}
+
+.detail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.detail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(223, 192, 132, 0.24);
+  border-radius: 999px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Meta Quick Grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.meta-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.meta-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  letter-spacing: 0.06em;
+}
+
+.meta-value {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.info-block {
+  margin-bottom: 18px;
+}
+
+.info-block h4 {
+  font-size: 0.88rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.info-block p {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.affirmation-card {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(223, 192, 132, 0.1), rgba(168, 107, 255, 0.08));
+  border-left: 3px solid var(--gold);
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: 0.98rem;
+  color: #f8eed8;
+  line-height: 1.65;
+}
+
+.caution-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 165, 110, 0.08);
+  border: 1px solid rgba(255, 165, 110, 0.25);
+  color: #ffd3b3;
+  font-size: 0.83rem;
+}
+
+/* Science Specs Table */
+.science-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.science-item {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+
+.science-item.full {
+  grid-column: 1 / -1;
+}
+
+.hardness-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hardness-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.hardness-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--modal-accent, #a86bff));
+}
+
+/* Modal Footer Navigation */
+.detail-footer {
+  padding: 12px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 8, 18, 0.65);
+}
+
+.nav-crystal-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-crystal-btn:hover {
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.footer-note {
+  text-align: center;
+  padding: 28px 20px 44px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .modal-dialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: 360px 1fr;
+    height: 92vh;
+  }
+
+  .viewer-stage {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .detail-header {
+    padding: 18px 20px 14px;
+  }
+
+  .detail-scroll {
+    padding: 16px 20px 24px;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 36px 0 24px;
+  }
+  .science-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage-controls {
+    gap: 4px;
+    padding: 5px 8px;
+  }
+  .ctrl-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+}

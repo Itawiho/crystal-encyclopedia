@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#2c1752"/>
+      <stop offset="55%" stop-color="#140d24"/>
+      <stop offset="100%" stop-color="#0b0814"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#b478ff" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#6b28c4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6b28c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amMainL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c08cff"/>
+      <stop offset="45%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#471a8a"/>
+    </linearGradient>
+    <linearGradient id="amMainR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9b59ff"/>
+      <stop offset="55%" stop-color="#531fa8"/>
+      <stop offset="100%" stop-color="#2a0f5c"/>
+    </linearGradient>
+    <linearGradient id="amBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2d1ff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#6d35b8" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="amTip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9d8ff"/>
+      <stop offset="100%" stop-color="#6f28d9"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="270" r="230" fill="url(#aura)"/>
+  <!-- Subtle starlight -->
+  <g fill="#f0e4ff" opacity="0.55">
+    <circle cx="110" cy="120" r="1.8"/><circle cx="490" cy="140" r="2.2"/>
+    <circle cx="150" cy="460" r="1.5"/><circle cx="465" cy="420" r="1.6"/>
+    <circle cx="395" cy="95" r="1.3"/>
+  </g>
+  <!-- Volcanic matrix base -->
+  <polygon points="155,445 215,395 385,395 450,442 415,492 195,495" fill="#1e162e" stroke="#402c60" stroke-width="1.2"/>
+  <polygon points="155,445 215,395 265,455 195,495" fill="#150f22"/>
+  <polygon points="385,395 450,442 415,492 340,455" fill="#120c1d"/>
+
+  <!-- Left tilted amethyst point -->
+  <g transform="translate(225,415) rotate(-26)">
+    <polygon points="-38,0 -32,-160 0,-215 32,-160 38,0" fill="url(#amMainL)" opacity="0.92"/>
+    <polygon points="0,-215 32,-160 38,0 0,0" fill="url(#amMainR)" opacity="0.9"/>
+    <polygon points="-32,-160 0,-215 10,-150 -10,-150" fill="url(#amTip)" opacity="0.82"/>
+    <line x1="0" y1="-215" x2="0" y2="0" stroke="#e9d8ff" stroke-opacity="0.5" stroke-width="1.4"/>
+  </g>
+
+  <!-- Right tilted amethyst point -->
+  <g transform="translate(375,418) rotate(24)">
+    <polygon points="-36,0 -30,-152 0,-205 30,-152 36,0" fill="url(#amMainL)" opacity="0.92"/>
+    <polygon points="0,-205 30,-152 36,0 0,0" fill="url(#amMainR)" opacity="0.92"/>
+    <polygon points="-30,-152 0,-205 12,-142 -12,-142" fill="url(#amTip)" opacity="0.78"/>
+    <line x1="0" y1="-205" x2="0" y2="0" stroke="#e2ccff" stroke-opacity="0.45" stroke-width="1.3"/>
+  </g>
+
+  <!-- Far left small point -->
+  <g transform="translate(178,435) rotate(-46)">
+    <polygon points="-24,0 -20,-95 0,-130 20,-95 24,0" fill="url(#amMainL)" opacity="0.88"/>
+    <polygon points="0,-130 20,-95 24,0 0,0" fill="url(#amMainR)" opacity="0.9"/>
+  </g>
+
+  <!-- Far right small point -->
+  <g transform="translate(420,435) rotate(44)">
+    <polygon points="-22,0 -18,-90 0,-124 18,-90 22,0" fill="url(#amMainL)" opacity="0.88"/>
+    <polygon points="0,-124 18,-90 22,0 0,0" fill="url(#amMainR)" opacity="0.9"/>
+  </g>
+
+  <!-- Hero central amethyst crystal -->
+  <g transform="translate(300,430)">
+    <polygon points="-58,0 -50,-210 0,-305 50,-210 58,0" fill="url(#amMainL)"/>
+    <polygon points="0,-305 50,-210 58,0 8,0" fill="url(#amMainR)"/>
+    <polygon points="-50,-210 0,-305 14,-195 -16,-195" fill="url(#amTip)" opacity="0.9"/>
+    <polygon points="-58,0 -50,-95 50,-95 58,0" fill="url(#amBase)" opacity="0.35"/>
+    <!-- Crisp specular facets -->
+    <polygon points="-50,-210 -16,-195 -20,0 -58,0" fill="#d9bcff" opacity="0.24"/>
+    <polyline points="-50,-210 0,-305 50,-210" fill="none" stroke="#f5ecff" stroke-width="1.8" stroke-opacity="0.85"/>
+    <line x1="0" y1="-305" x2="-16" y2="-195" stroke="#fff" stroke-width="1.4" stroke-opacity="0.75"/>
+    <line x1="-16" y1="-195" x2="-20" y2="0" stroke="#e9d8ff" stroke-width="1.1" stroke-opacity="0.45"/>
+    <line x1="14" y1="-195" x2="18" y2="0" stroke="#b98cff" stroke-width="1" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- Front small translucent baby point -->
+  <g transform="translate(268,452) rotate(-10)">
+    <polygon points="-24,0 -20,-82 0,-116 20,-82 24,0" fill="url(#amMainL)" opacity="0.94"/>
+    <polygon points="0,-116 20,-82 24,0 0,0" fill="url(#amMainR)" opacity="0.9"/>
+    <polyline points="-20,-82 0,-116 20,-82" fill="none" stroke="#f2e6ff" stroke-width="1.2" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Sparkle star -->
+  <g transform="translate(300,125)" filter="url(#glow)" fill="#fff">
+    <path d="M0,-14 L2.5,-2.5 L14,0 L2.5,2.5 L0,14 L-2.5,2.5 L-14,0 L-2.5,-2.5 Z" opacity="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#0d2938"/>
+      <stop offset="55%" stop-color="#0b1320"/>
+      <stop offset="100%" stop-color="#080710"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c3342"/>
+      <stop offset="55%" stop-color="#191e29"/>
+      <stop offset="100%" stop-color="#0e1118"/>
+    </linearGradient>
+    <linearGradient id="auroraFlash" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.15"/>
+      <stop offset="30%" stop-color="#0ea5e9" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#facc15" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="auroraFlash2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.5"/>
+    </linearGradient>
+    <clipPath id="slabClip">
+      <polygon points="310,108 422,188 446,342 380,478 220,486 154,358 186,184"/>
+    </clipPath>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="296" r="245" fill="url(#aura)"/>
+  <ellipse cx="300" cy="496" rx="145" ry="22" fill="#04050a" opacity="0.7"/>
+
+  <!-- Polished Freeform Labradorite Specimen -->
+  <g>
+    <polygon points="310,108 422,188 446,342 380,478 220,486 154,358 186,184" fill="url(#stoneDark)" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Labradorescence iridescent flash layers clipped to stone -->
+    <g clip-path="url(#slabClip)">
+      <polygon points="160,235 435,140 455,275 185,390" fill="url(#auroraFlash)" opacity="0.88"/>
+      <polygon points="195,310 425,245 395,435 215,445" fill="url(#auroraFlash2)" opacity="0.55"/>
+      <!-- Natural mineral cleavage streaks -->
+      <line x1="170" y1="220" x2="430" y2="320" stroke="#0c111c" stroke-width="3" stroke-opacity="0.45"/>
+      <line x1="210" y1="150" x2="375" y2="470" stroke="#0c111c" stroke-width="2" stroke-opacity="0.4"/>
+      <line x1="165" y1="365" x2="435" y2="215" stroke="#a5f3fc" stroke-width="1.5" stroke-opacity="0.45"/>
+      <!-- Glossy polished highlight -->
+      <polygon points="310,108 422,188 335,245 215,200" fill="#ffffff" opacity="0.16"/>
+    </g>
+
+    <!-- Facet rim highlight -->
+    <polyline points="186,184 310,108 422,188" fill="none" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.72"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#3d240b"/>
+      <stop offset="55%" stop-color="#170f0a"/>
+      <stop offset="100%" stop-color="#0b0812"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#ffca4d" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#d97b00" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#d97b00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="citL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="42%" stop-color="#ffb82e"/>
+      <stop offset="100%" stop-color="#b85b00"/>
+    </linearGradient>
+    <linearGradient id="citR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd561"/>
+      <stop offset="55%" stop-color="#c96b00"/>
+      <stop offset="100%" stop-color="#6b3000"/>
+    </linearGradient>
+    <linearGradient id="citTip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8d1"/>
+      <stop offset="100%" stop-color="#f09200"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="275" r="240" fill="url(#aura)"/>
+
+  <!-- Left citrine point -->
+  <g transform="translate(228,460) rotate(-24)">
+    <polygon points="-35,0 -30,-168 0,-224 30,-168 35,0" fill="url(#citL)" opacity="0.93"/>
+    <polygon points="0,-224 30,-168 35,0 0,0" fill="url(#citR)" opacity="0.9"/>
+    <line x1="0" y1="-224" x2="0" y2="0" stroke="#fff3be" stroke-opacity="0.6" stroke-width="1.3"/>
+  </g>
+
+  <!-- Right citrine point -->
+  <g transform="translate(372,462) rotate(25)">
+    <polygon points="-32,0 -27,-156 0,-208 27,-156 32,0" fill="url(#citL)" opacity="0.92"/>
+    <polygon points="0,-208 27,-156 32,0 0,0" fill="url(#citR)" opacity="0.92"/>
+    <line x1="0" y1="-208" x2="0" y2="0" stroke="#ffebb0" stroke-opacity="0.55" stroke-width="1.2"/>
+  </g>
+
+  <!-- Hero central citrine crystal -->
+  <g transform="translate(300,480)">
+    <polygon points="-60,0 -53,-238 0,-346 53,-238 60,0" fill="url(#citL)"/>
+    <polygon points="0,-346 53,-238 60,0 10,0" fill="url(#citR)"/>
+    <polygon points="-53,-238 0,-346 15,-224 -18,-224" fill="url(#citTip)" opacity="0.9"/>
+    <polygon points="-53,-238 -18,-224 -22,0 -60,0" fill="#fff3bd" opacity="0.24"/>
+    <polyline points="-53,-238 0,-346 53,-238" fill="none" stroke="#fff7d6" stroke-width="1.9" stroke-opacity="0.9"/>
+    <line x1="0" y1="-346" x2="-18" y2="-224" stroke="#fff" stroke-width="1.5" stroke-opacity="0.82"/>
+    <line x1="-18" y1="-224" x2="-22" y2="0" stroke="#ffebb0" stroke-width="1.2" stroke-opacity="0.52"/>
+  </g>
+
+  <!-- Foreground small point -->
+  <g transform="translate(334,485) rotate(12)">
+    <polygon points="-24,0 -20,-96 0,-134 20,-96 24,0" fill="url(#citL)" opacity="0.95"/>
+    <polygon points="0,-134 20,-96 24,0 0,0" fill="url(#citR)"/>
+  </g>
+
+  <g transform="translate(300,134)" filter="url(#glow)" fill="#fff8d6">
+    <path d="M0,-15 L2.5,-2.5 L15,0 L2.5,2.5 L0,15 L-2.5,2.5 L-15,0 L-2.5,-2.5 Z"/>
+  </g>
+</svg>
