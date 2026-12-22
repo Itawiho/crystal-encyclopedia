@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>靈境礦典 · 靈性水晶礦石實物 3D 圖鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cosmic-bg"></div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">✦ ASTRAL MINERAL CODEX · REAL 3D SCANS ✦</div>
+      <h1 class="hero-title">靈境礦典 · 水晶礦石圖鑑</h1>
+      <p class="hero-subtitle">
+        收錄真實礦石高清實拍與博物館級 3D 實物掃描模型。深入探索水晶的靈性頻率、脈輪共鳴與淨化儀式，並輔以礦物地科知識；點擊任一礦石即可用滑鼠 360° 旋轉細看真實晶面與紋理。
+      </p>
+
+      <div class="hero-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋礦石名稱、能量關鍵字（如：療癒、豐盛、靜心）..."
+          />
+        </div>
+
+        <button id="oracle-btn" class="oracle-btn" type="button">
+          <span>✦</span>
+          <span>抽取今日靈性指引礦石</span>
+        </button>
+      </div>
+
+      <div id="chakra-bar" class="chakra-bar" role="tablist" aria-label="脈輪篩選"></div>
+      <div id="result-count" class="result-count"></div>
+    </div>
+  </header>
+
+  <main class="gallery-section">
+    <div class="container">
+      <div id="crystal-grid" class="crystal-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    <div class="container">
+      靈境礦典 · 實拍照片來源：Wikimedia Commons 公開授權標本｜3D 實物掃描來源：各大學與自然史博物館（Sketchfab）｜靈性描述屬身心靜心參考，非醫療診斷依據。
+    </div>
+  </footer>
+
+  <!-- Immersive Specimen Inspector Modal -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div id="modal-dialog" class="modal-dialog">
+      <button id="modal-close" class="modal-close" aria-label="關閉">&times;</button>
+
+      <!-- Left: Real Photogrammetry 3D Scan & High-Res Photo Viewer -->
+      <section class="viewer-stage">
+        <div class="stage-top-bar">
+          <div class="mode-switch">
+            <button id="mode-3d-btn" class="mode-btn active" type="button">實物 3D 掃描</button>
+            <button id="mode-photo-btn" class="mode-btn" type="button">高清實拍原石</button>
+          </div>
+        </div>
+
+        <div class="stage-canvas-wrap">
+          <div id="sketchfab-wrap" class="sketchfab-wrap">
+            <div id="sketchfab-loader" class="sketchfab-loader">
+              <div class="spinner"></div>
+              <span>正在載入博物館實物 3D 掃描模型...</span>
+            </div>
+            <iframe
+              id="sketchfab-iframe"
+              class="sketchfab-iframe"
+              title="3D Mineral Specimen"
+              frameborder="0"
+              allowfullscreen
+              mozallowfullscreen="true"
+              webkitallowfullscreen="true"
+              allow="autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope"
+              src="about:blank"
+            ></iframe>
+          </div>
+
+          <div id="photo-view" class="photo-view">
+            <img id="detail-photo-img" src="" alt="" />
+          </div>
+        </div>
+
+        <div id="stage-credit" class="stage-credit"></div>
+      </section>
+
+      <!-- Right: Spiritual & Earth Science Codex -->
+      <section class="detail-pane">
+        <div class="detail-header">
+          <div id="oracle-banner" class="oracle-banner">
+            ✦ 今日靈性共鳴指引：這顆礦石的頻率正回應你此刻的內在狀態
+          </div>
+          <div class="detail-title-row">
+            <h2 id="detail-title" class="detail-title"></h2>
+            <span id="detail-en" class="detail-en"></span>
+          </div>
+          <div id="detail-subtitle" class="detail-subtitle"></div>
+
+          <div class="detail-tabs">
+            <button id="tab-spiritual-btn" class="tab-btn active" type="button">✦ 靈性與能量</button>
+            <button id="tab-science-btn" class="tab-btn" type="button">◇ 物理性質與地科</button>
+          </div>
+        </div>
+
+        <div class="detail-scroll">
+          <div id="panel-spiritual" class="tab-panel active"></div>
+          <div id="panel-science" class="tab-panel"></div>
+        </div>
+
+        <div class="detail-footer">
+          <button id="prev-crystal-btn" class="nav-crystal-btn" type="button"></button>
+          <button id="next-crystal-btn" class="nav-crystal-btn" type="button"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="crystals-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

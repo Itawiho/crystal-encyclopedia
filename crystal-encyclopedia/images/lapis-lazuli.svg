@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#13255e"/>
+      <stop offset="55%" stop-color="#0b1026"/>
+      <stop offset="100%" stop-color="#080711"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#1e3a8a" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lapA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3366ff"/>
+      <stop offset="50%" stop-color="#183bb0"/>
+      <stop offset="100%" stop-color="#0a1a5c"/>
+    </linearGradient>
+    <linearGradient id="lapB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#224ce0"/>
+      <stop offset="100%" stop-color="#071242"/>
+    </linearGradient>
+    <clipPath id="lapClip">
+      <polygon points="300,118 424,186 456,336 382,468 210,474 148,342 182,192"/>
+    </clipPath>
+    <filter id="goldGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="296" r="245" fill="url(#aura)"/>
+  <ellipse cx="300" cy="492" rx="150" ry="22" fill="#04050c" opacity="0.72"/>
+
+  <g>
+    <polygon points="300,118 424,186 456,336 382,468 210,474 148,342 182,192" fill="url(#lapA)"/>
+    <polygon points="300,118 182,192 272,258 352,232" fill="#4678ff" opacity="0.58"/>
+    <polygon points="352,232 424,186 456,336 370,362" fill="url(#lapB)" opacity="0.88"/>
+    <polygon points="244,358 370,362 382,468 210,474" fill="#0d216e" opacity="0.85"/>
+    <polygon points="148,342 210,474 244,358" fill="#09164d" opacity="0.9"/>
+
+    <!-- Delicate white calcite veins -->
+    <g clip-path="url(#lapClip)" fill="none" stroke="#dbeafe" stroke-opacity="0.32" stroke-width="2.4">
+      <path d="M160,260 Q240,280 295,245 T445,280"/>
+      <path d="M195,410 Q275,375 340,405 T430,365" stroke-width="1.6" stroke-opacity="0.24"/>
+    </g>
+
+    <!-- Golden Pyrite star flecks -->
+    <g fill="#ffd966" filter="url(#goldGlow)">
+      <polygon points="265,205 271,202 273,209 267,212"/>
+      <polygon points="332,188 339,186 340,194 333,195"/>
+      <polygon points="222,295 229,291 232,299 225,302"/>
+      <polygon points="308,278 317,274 319,284 310,287"/>
+      <polygon points="376,265 382,262 384,270 378,272"/>
+      <polygon points="282,348 290,344 292,353 284,355"/>
+      <polygon points="352,338 358,336 359,343 353,345"/>
+      <polygon points="244,412 252,409 253,417 246,419"/>
+      <polygon points="338,415 345,412 346,420 339,422"/>
+      <circle cx="295" cy="228" r="2.6"/><circle cx="395" cy="312" r="2.8"/>
+      <circle cx="198" cy="340" r="2.2"/><circle cx="315" cy="382" r="2.5"/>
+      <circle cx="255" cy="260" r="2.0"/><circle cx="365" cy="225" r="2.1"/>
+    </g>
+
+    <polyline points="182,192 300,118 424,186" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-opacity="0.72"/>
+  </g>
+</svg>
